@@ -1,5 +1,6 @@
 ---
 import { Picture } from "astro:assets";
+import geoCyr from "../assets/fonts/geologica-cyrillic-wght-normal.woff2?url";
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import FutureLink from "../components/FutureLink.astro";
@@ -39,7 +40,7 @@ const fmt = ["avif", "webp"] as const;
 ---
 <Base lang="uk" title="Медичне та реабілітаційне обладнання: підбір і доставка по Україні | Formed" description="Інтернет-магазин Formed: медичне, реабілітаційне, лабораторне обладнання та медичні меблі. Консультація з підбору, оснащення клінік, кредит Sense Bank, доставка по Україні, шоурум у Києві.">
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#F5F3EE" />
     <script type="application/ld+json" set:html={ld} />
   </Fragment>
