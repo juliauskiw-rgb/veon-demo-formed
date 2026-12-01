@@ -1,0 +1,281 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Logo from "../components/Logo.astro";
+import Arrow from "../components/Arrow.astro";
+import imgMonitor from "../assets/products/monitor-omni-iii.jpg";
+import imgMicroscope from "../assets/products/microscope-xs-5520.jpg";
+import imgBed from "../assets/products/bed-kfm-4nl-1.jpg";
+import imgOxygen from "../assets/products/oxygen-y007-5w.jpg";
+import imgChair from "../assets/products/massage-chair-skyliner-iii.jpg";
+import "../styles/site.css";
+
+const note = "Розділ у розробці";
+const telMain = "tel:+380501838383";
+const viber = "viber://chat?number=%2B380501838383";
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Київ, проспект Володимира Івасюка, 8, корпус 5");
+const youtube = "https://www.youtube.com/channel/UCs0BhKXQ6yqPFZPHPd9XYOg";
+
+const catalog = [
+  "Медичне обладнання", "Реабілітаційне обладнання", "Кисневе обладнання", "Лабораторне обладнання",
+  "Медичні меблі", "Масажне обладнання", "Електротранспорт", "Товари для дому",
+  "Косметологічне обладнання", "Товари для військових",
+];
+const depts = ["Кардіологія", "Хірургія", "Рентгенологія", "УЗД", "Стерилізація", "Ендоскопія", "Лабораторія", "Фізіотерапія"];
+const steps = [
+  ["Підбір", "Консультуємо щодо вибору під ваше завдання."],
+  ["Порівняння моделей", "Показуємо відмінності між варіантами."],
+  ["Перелік оснащення", "Складаємо перелік обладнання для кабінету або відділення."],
+];
+const brands = ["MAICO", "MADSEN", "Villa Sistemi Medicali", "Opera"];
+const ld = JSON.stringify({
+  "@context": "https://schema.org", "@type": "Store", name: "Formed",
+  address: { "@type": "PostalAddress", streetAddress: "пр-т Володимира Івасюка, 8, корпус 5", addressLocality: "Київ", addressCountry: "UA" },
+  telephone: "+380501838383", email: "alina@formed.ua",
+});
+const fmt = ["avif", "webp"] as const;
+---
+<Base lang="uk" title="Медичне та реабілітаційне обладнання: підбір і доставка по Україні | Formed" description="Інтернет-магазин Formed: медичне, реабілітаційне, лабораторне обладнання та медичні меблі. Консультація з підбору, оснащення клінік, кредит Sense Bank, доставка по Україні, шоурум у Києві.">
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F5F3EE" />
+    <script type="application/ld+json" set:html={ld} />
+  </Fragment>
+
+  <header slot="header" class="site-header">
+    <div class="docbar"><div class="container docbar__in">
+      <span>Шоурум · Київ, пр-т Володимира Івасюка, 8</span><span>Доставка по Україні</span>
+    </div></div>
+    <div class="container head">
+      <Logo />
+      <nav class="head__nav" aria-label="Основна навігація">
+        <a href="#outfitting">Оснащення</a>
+        <a href="#paths">Для кого</a>
+        <a href="#terms">Оплата й доставка</a>
+        <a href="#contacts">Шоурум</a>
+        <FutureLink note={note} class="head__soon">Каталог</FutureLink>
+        <FutureLink note={note} class="head__soon">РУС</FutureLink>
+      </nav>
+      <div class="head__actions" data-rec="R-107">
+        <a class="head__tel" href={telMain}>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span class="tel-full">050 183 83 83</span><span class="tel-short">Подзвонити</span>
+        </a>
+        <a class="btn btn--line head__viber" href={viber}>Viber</a>
+        <details class="menu">
+          <summary aria-label="Меню"><span class="menu__ico" aria-hidden="true"></span><span class="menu__t">Меню</span></summary>
+          <div class="menu__panel">
+            <a href="#outfitting">Оснащення</a>
+            <a href="#paths">Для кого</a>
+            <a href="#terms">Оплата й доставка</a>
+            <a href="#contacts">Шоурум</a>
+            <FutureLink note={note}>Каталог</FutureLink>
+            <FutureLink note={note}>Російська версія</FutureLink>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <Section id="hero" class="hero" label="Formed, підбір обладнання" rec="R-105,R-201">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1>Медичне та реабілітаційне обладнання — з підбором під ваше завдання</h1>
+        <p class="lead">Консультуємо з вибору, комплектуємо кабінети й відділення, доставляємо по Україні. Шоурум у Києві.</p>
+        <div class="hero__cta" data-concept="hero-call" data-rec="R-107">
+          <a class="btn btn--accent btn--nowrap" href={telMain}>Підібрати обладнання з менеджером</a>
+          <a class="btn btn--line" href={viber}>Написати у Viber</a>
+        </div>
+      </div>
+      <div class="sheet" data-concept="catalog-index">
+        <div class="sheet__cap"><span>Розділи каталогу</span><span class="nums">01–10</span></div>
+        <ol class="index">
+          {catalog.map((c, i) => (
+            <li class="index__row" data-reveal style={`--reveal-delay:${i * 40}ms`}>
+              <FutureLink note={note} class="index__link">
+                <span class="index__n"><span class="plus" aria-hidden="true">+</span>{String(i + 1).padStart(2, "0")}</span>
+                <span class="index__t">{c}</span>
+                <Arrow />
+              </FutureLink>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="paths" class="paths" label="Для кого ми працюємо" rec="R-106">
+    <div class="container">
+      <div class="paths__head">
+        <h2 class="h2">Для кого ми працюємо</h2>
+        <p class="paths__intro">Чотири напрями асортименту. Обладнання на фото є в каталозі Formed.</p>
+      </div>
+      <div class="paths__grid" data-concept="paths-by-task">
+        <article class="path path--a">
+          <div class="path__text">
+            <span class="path__n" aria-hidden="true">A</span>
+            <h3><FutureLink note={note} class="path__link">Клініки та медцентри</FutureLink></h3>
+            <p class="path__d">Діагностичне, хірургічне, лабораторне й кисневе обладнання, медичні меблі для кабінетів і відділень.</p>
+            <ul class="path__parts"><li>Медичне</li><li>Лабораторне</li><li>Кисневе</li><li>Медичні меблі</li></ul>
+          </div>
+          <div class="path__media" data-rec="R-109">
+            <figure class="shot shot--wide">
+              <Picture src={imgMonitor} formats={[...fmt]} widths={[360, 701]} sizes="(min-width: 1024px) 420px, 60vw" alt="Монітор пацієнта OMNI III" loading="lazy" decoding="async" />
+              <figcaption>Монітор пацієнта OMNI III</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <Picture src={imgMicroscope} formats={[...fmt]} widths={[300, 596]} sizes="(min-width: 1024px) 260px, 40vw" alt="Біологічний мікроскоп XS-5520 LED MICROmed" loading="lazy" decoding="async" />
+              <figcaption>Мікроскоп XS-5520 LED</figcaption>
+            </figure>
+          </div>
+          <Arrow class="path__arrow" />
+        </article>
+
+        <article class="path path--b">
+          <div class="path__text">
+            <span class="path__n" aria-hidden="true">B</span>
+            <h3><FutureLink note={note} class="path__link">Реабілітація та догляд вдома</FutureLink></h3>
+            <p class="path__d">Обладнання для відновлення та догляду: від реабілітаційного до електротранспорту й товарів для дому.</p>
+            <ul class="path__parts"><li>Реабілітаційне</li><li>Електротранспорт</li><li>Товари для дому</li><li>Кисневе</li></ul>
+          </div>
+          <div class="path__media" data-rec="R-109">
+            <figure class="shot shot--wide">
+              <Picture src={imgBed} formats={[...fmt]} widths={[400, 800, 1103]} sizes="(min-width: 1024px) 300px, 62vw" alt="Медичне 4-секційне ліжко КФМ-4nl-1 lite" loading="lazy" decoding="async" />
+              <figcaption>Ліжко КФМ-4nl-1 lite</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <Picture src={imgOxygen} formats={[...fmt]} widths={[240, 494]} sizes="(min-width: 1024px) 150px, 38vw" alt="Медичний кисневий концентратор Y007-5W з пультом" loading="lazy" decoding="async" />
+              <figcaption>Концентратор Y007-5W</figcaption>
+            </figure>
+          </div>
+          <Arrow class="path__arrow" />
+        </article>
+
+        <article class="path path--c">
+          <div class="path__photo" data-rec="R-109">
+            <Picture src={imgChair} formats={[...fmt]} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 240px, 100vw" alt="Масажне крісло Skyliner III у світлій кімнаті" loading="lazy" decoding="async" />
+          </div>
+          <div class="path__text">
+            <span class="path__n" aria-hidden="true">C</span>
+            <h3><FutureLink note={note} class="path__link">Масаж і косметологія</FutureLink></h3>
+            <p class="path__d">Масажне та косметологічне обладнання для кабінетів і салонів.</p>
+            <ul class="path__parts"><li>Масажне</li><li>Косметологічне</li></ul>
+          </div>
+          <Arrow class="path__arrow" />
+        </article>
+
+        <article class="path path--d">
+          <span class="path__n" aria-hidden="true">D</span>
+          <h3><FutureLink note={note} class="path__link">Для військових</FutureLink></h3>
+          <ul class="path__parts"><li>Бронежилети</li><li>Каски</li><li>Тактичний одяг</li></ul>
+          <Arrow class="path__arrow" />
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="outfitting" class="outfitting" label="Комплексне оснащення закладу" rec="R-102">
+    <div class="container outf__grid">
+      <div class="outf__head">
+        <h2 class="h2">Комплексне оснащення закладу</h2>
+        <p class="lead">Складаємо перелік обладнання під кабінет або відділення, з гарантією виробника та сервісним супроводом.</p>
+        <a class="btn btn--accent btn--nowrap" href={telMain} data-concept="outfitting-call">Подзвонити у відділ продажів</a>
+      </div>
+      <div class="outf__sheet" data-concept="outfitting-sheet">
+        <ul class="depts" data-marks>
+          {depts.map((d, i) => (
+            <li style={`--i:${i}`}><span class="mark" aria-hidden="true">+</span>{d}</li>
+          ))}
+        </ul>
+        <ol class="steps">
+          {steps.map(([t, d], i) => (
+            <li><span class="steps__n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+        <p class="outf__foot">Гарантія виробника · сервісний супровід</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="brands" class="brands" label="Бренди в асортименті">
+    <div class="container brands__in">
+      <h2 class="h2">Бренди в асортименті</h2>
+      <ul class="brands__list">
+        {brands.map((b) => <li>{b}</li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="terms" class="terms" label="Як купити">
+    <div class="container">
+      <h2 class="h2">Як купити</h2>
+      <div class="terms__grid" data-concept="buying-terms">
+        <div><h3>Оплата</h3><p>Visa, Mastercard, Apple Pay, Google Pay, Privat24.</p></div>
+        <div><h3>Кредит</h3><p>Онлайн-кредит Sense Bank <span class="nums">від 1 000 до 150 000 грн</span>.</p></div>
+        <div><h3>Доставка</h3><p>Нова Пошта: кур'єр, відділення, поштомат. Самовивіз із шоуруму в Києві.</p></div>
+        <div><h3>Гарантія й повернення</h3><p>Гарантія виробника. Повернення протягом <span class="nums">14 днів</span>.</p></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts" label="Шоурум у Києві" rec="R-107">
+    <div class="container contacts__grid">
+      <div>
+        <h2 class="h2">Шоурум у Києві</h2>
+        <address class="addr">пр-т Володимира Івасюка, 8, <span class="nums">корпус 5</span></address>
+        <a class="textlink" href={map} target="_blank" rel="noopener noreferrer">Прокласти маршрут на карті<span class="visually-hidden"> (відкриється у новій вкладці)</span></a>
+        <dl class="facts">
+          <div><dt>Шоурум і офіс</dt><dd>Київ, пр-т Володимира Івасюка, 8, корпус 5</dd></div>
+          <div><dt>Самовивіз</dt><dd>Із шоуруму в Києві</dd></div>
+          <div><dt>Доставка</dt><dd>Нова Пошта по всій Україні: кур'єр, відділення, поштомат</dd></div>
+          <div><dt>Менеджери</dt><dd>У Києві, Одесі та Харкові</dd></div>
+        </dl>
+      </div>
+      <div class="phones" data-concept="phones-by-city">
+        <dl>
+          <div><dt>Київ, відділ продажів</dt><dd><a href="tel:+380501838383">050 183 83 83</a></dd></div>
+          <div><dt>Одеса, менеджер</dt><dd><a href="tel:+380504228383">050 422 83 83</a></dd></div>
+          <div><dt>Харків, менеджер</dt><dd><a href="tel:+380675218383">067 521 83 83</a></dd></div>
+        </dl>
+        <details class="more">
+          <summary>Ще номери</summary>
+          <dl>
+            <div><dt>Київ</dt><dd><a href="tel:+380675762323">067 576 23 23</a><span class="visually-hidden">, </span><a href="tel:+380442090521">044 209 05 21</a></dd></div>
+            <div><dt>Одеса</dt><dd><a href="tel:+380676255885">067 625 58 85</a><span class="visually-hidden">, </span><a href="tel:+380983228383">098 322 83 83</a></dd></div>
+            <div><dt>Харків</dt><dd><a href="tel:+380503775885">050 377 58 85</a><span class="visually-hidden">, </span><a href="tel:+380577270808">057 727 08 08</a></dd></div>
+          </dl>
+        </details>
+        <ul class="chan" aria-label="Інші канали зв'язку">
+          <li><span class="chan__k">Месенджер</span><a href={viber}>Viber</a></li>
+          <li><span class="chan__k">Пошта</span><a href="mailto:alina@formed.ua">alina@formed.ua</a></li>
+          <li><span class="chan__k">Відео</span><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube<span class="visually-hidden"> (відкриється у новій вкладці)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="footer">
+    <div class="container footer__in">
+      <Logo width={150} />
+      <p>ФОП Гришко Антон Олександрович</p>
+      <p class="footer__muted">Оплата: Visa, Mastercard, Apple Pay, Google Pay, Privat24</p>
+      <nav class="footer__legal" aria-label="Правова інформація">
+        <FutureLink note={note}>Публічна оферта</FutureLink>
+        <FutureLink note={note}>Політика конфіденційності</FutureLink>
+        <FutureLink note={note}>Гарантія та повернення</FutureLink>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="callbar" data-callbar data-concept="mobile-callbar" data-rec="R-101,R-107">
+    <a class="btn btn--accent" href={telMain}>Подзвонити</a>
+    <a class="btn btn--line" href={viber}>Viber</a>
+  </div>
+</Base>
+
+<style is:global>
+  /* Long CTA labels from concept.md stay on one line (smaller type under 400px, see site.css). */
+  .btn--nowrap { white-space: nowrap; }
+</style>

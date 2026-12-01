@@ -1,0 +1,10 @@
+---
+// Original client logo (site/src/assets/formed-logo.svg, source in CONTENT-SOURCES.md). Leads to the top of the page.
+import { Image } from "astro:assets";
+import logo from "../assets/formed-logo.svg";
+interface Props { width?: number; }
+const { width = 172 } = Astro.props;
+---
+<a class="logo" href="#top" aria-label="Formed, на початок сторінки">
+  <Image src={logo} alt="" width={width} height={Math.round(width * 46 / 238)} loading="eager" />
+</a>
